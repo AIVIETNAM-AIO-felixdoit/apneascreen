@@ -5,7 +5,7 @@
 Pick a night (or upload a WFDB ECG record), and ApneaScreen detects every heartbeat, scores each minute of the night for apnea, and returns an estimated apnea-hypopnea index with a severity class. Demo nights show the sleep-lab reference next to the estimate.
 
 - Live demo: https://apneascreen.streamlit.app/ (no install needed)
-- Video: _see the Devpost page_
+- Video: https://youtu.be/Y4xATgIplb0
 - Built for [AI for Medicine: A Global Student Hackathon on the Future of Care](https://devpost.com) (Devpost, November-December 2026). The project was built during the hackathon.
 
 ![App screenshot](docs/screenshot.png)
