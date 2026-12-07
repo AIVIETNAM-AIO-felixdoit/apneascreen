@@ -1,12 +1,27 @@
+<p align="center"><img src="docs/thumbnail.png" alt="ApneaScreen" width="720"></p>
+
 # ApneaScreen
 
 **Estimates sleep-apnea severity (AHI, events/hour) from one night of single-lead ECG, so people without access to a sleep lab can be triaged for testing.**
 
-Pick a night (or upload a WFDB ECG record), and ApneaScreen detects every heartbeat, scores each minute of the night for apnea, and returns an estimated apnea-hypopnea index with a severity class. Demo nights show the sleep-lab reference next to the estimate.
+**[Try the live demo](https://apneascreen.streamlit.app/)** (no install) · **[Watch the 2-minute video](https://youtu.be/38Uuv-lNaHs)** · Built for AI for Medicine: A Global Student Hackathon on the Future of Care (Devpost, Nov-Dec 2026), during the hackathon.
 
-- Live demo: https://apneascreen.streamlit.app/ (no install needed)
-- Video: https://youtu.be/38Uuv-lNaHs
-- Built for [AI for Medicine: A Global Student Hackathon on the Future of Care](https://devpost.com) (Devpost, November-December 2026). The project was built during the hackathon.
+## Results at a glance
+
+Tested **once** on 35 held-out nights of the PhysioNet Apnea-ECG database, against the sleep-lab (polysomnography) AHI:
+
+| | ApneaScreen | Heart-rate-cycling baseline | Always "no apnea" |
+|---|---|---|---|
+| AHI error (MAE, events/h) | **10.5** [95% CI 7.0-14.6] | 13.2 | 27.5 |
+| Moderate-severe OSA (AHI >= 15) caught | **90%** (specificity 86%) | 90% (spec. 64%) | 0% |
+| Per-minute apnea detection, AUROC | **0.934** | 0.868 | 0.5 |
+| On 12 nights from people never seen in training | AHI error **9.0** | 15.9 | 23.3 |
+
+Runs on a laptop CPU in seconds per night. Worst failure (night x14, AHI 79.5 estimated as 22.3) is shown in the demo on purpose. Full protocol and caveats in [Evaluation](#evaluation).
+
+## How to use it
+
+Open the demo, pick a night (or upload a WFDB ECG record). ApneaScreen detects every heartbeat, scores each minute of the night for apnea, and returns an estimated AHI with a severity class. Demo nights show the sleep-lab annotation on top of the model's curve, so you can see where it agrees and where it fails.
 
 ![App screenshot](docs/screenshot.png)
 
