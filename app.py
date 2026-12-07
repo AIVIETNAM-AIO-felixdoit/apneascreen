@@ -118,21 +118,17 @@ with tab_run:
                            "flag": np.where(apnea, "apnea", "normal")})
         base = alt.Chart(tl).encode(x=alt.X("hour:Q", title="Hours since start of recording"))
         prob = base.mark_area(opacity=0.35, color="#C62828").encode(
-            y=alt.Y("probability:Q", title="Apnea probability", scale=alt.Scale(domain=[0, 1])))
+            y=alt.Y("probability:Q", title="Apnea probability (model)", scale=alt.Scale(domain=[0, 1.05])))
         layers = [prob]
         thr = load_model()["threshold"]
-        layers.append(alt.Chart(pd.DataFrame({"y": [thr]})).mark_rule(strokeDash=[4, 4]).encode(y="y:Q"))
-        st.altair_chart(alt.layer(*layers).properties(height=180), width='stretch')
-        strips = [tl.assign(row="Model", val=tl.flag)]
+        layers.append(alt.Chart(pd.DataFrame({"y": [thr]})).mark_rule(strokeDash=[4, 4], color="#555").encode(y="y:Q"))
         if ref is not None:
-            strips.append(tl.assign(row="Sleep-lab reference", val=np.where(ref[:len(tl)], "apnea", "normal")))
-        sdf = pd.concat(strips)
-        st.altair_chart(alt.Chart(sdf).mark_rect().encode(
-            x=alt.X("minute:Q", title="Minute", bin=alt.Bin(step=1)),
-            y=alt.Y("row:N", title=None),
-            color=alt.Color("val:N", scale=alt.Scale(domain=["apnea", "normal"], range=["#C62828", "#E0E0E0"]),
-                            legend=alt.Legend(title=None, orient="top"))).properties(height=90),
-            width='stretch')
+            tl["reference"] = ref[:len(tl)].astype(float)
+            layers.append(alt.Chart(tl).mark_line(interpolate="step-after", color="#0B1E3F", strokeWidth=1.2,
+                                                  opacity=0.8).encode(x="hour:Q", y="reference:Q"))
+        st.altair_chart(alt.layer(*layers).properties(height=240), width='stretch')
+        st.caption("Red area: model's apnea probability per minute; dashed line: decision threshold. "
+                   + ("Dark step line: sleep-lab expert annotation (1 = apnea minute)." if ref is not None else ""))
         if ref is not None:
             agree = (ref[:len(apnea)] == apnea).mean()
             st.caption(f"Minute-by-minute agreement with the expert annotation for this night: {100 * agree:.1f}%")
