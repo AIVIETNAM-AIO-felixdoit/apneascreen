@@ -1,0 +1,10 @@
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+scikit-learn==1.9.1
+neurokit2==0.3.0
+wfdb==6.1.0
+joblib>=1.4
+matplotlib>=3.9
+streamlit>=1.40
+altair>=5

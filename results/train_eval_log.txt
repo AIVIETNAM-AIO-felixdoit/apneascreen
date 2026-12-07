@@ -1,0 +1,86 @@
+learning-set OOF AHI MAE: {'HRV+EDR features, gradient boosting': 10.372313369495165, 'HRV+EDR features, logistic regression': 8.16519012546828, 'Heart-rate cycling (CVHR) only, logistic regression (baseline)': 12.283972488424606}
+primary model (chosen on learning set only): HRV+EDR features, logistic regression
+{
+ "HRV+EDR features, gradient boosting": {
+  "all_test": {
+   "minute": {
+    "accuracy": 0.8171762798239518,
+    "sensitivity": 0.9375572519083969,
+    "specificity": 0.7436088822541519,
+    "auroc": 0.9343147006747585
+   },
+   "ahi_mae": 13.125957120840942
+  },
+  "unseen_subjects": {
+   "minute": {
+    "accuracy": 0.8459972862957937,
+    "sensitivity": 0.9429097605893186,
+    "specificity": 0.7894736842105263,
+    "auroc": 0.9486759519160965
+   },
+   "ahi_mae": 13.708968381929113
+  }
+ },
+ "HRV+EDR features, logistic regression": {
+  "all_test": {
+   "minute": {
+    "accuracy": 0.8416724577252722,
+    "sensitivity": 0.8667175572519084,
+    "specificity": 0.8263668594887106,
+    "auroc": 0.9340491632112065
+   },
+   "ahi_mae": 10.53061561581603
+  },
+  "unseen_subjects": {
+   "minute": {
+    "accuracy": 0.8524423337856174,
+    "sensitivity": 0.8342541436464088,
+    "specificity": 0.8630504833512352,
+    "auroc": 0.9323606223530412
+   },
+   "ahi_mae": 8.980435211005721
+  }
+ },
+ "Heart-rate cycling (CVHR) only, logistic regression (baseline)": {
+  "all_test": {
+   "minute": {
+    "accuracy": 0.7138058837155432,
+    "sensitivity": 0.8928244274809161,
+    "specificity": 0.6044038066803508,
+    "auroc": 0.8681949819736791
+   },
+   "ahi_mae": 13.15580992055458
+  },
+  "unseen_subjects": {
+   "minute": {
+    "accuracy": 0.703697421981004,
+    "sensitivity": 0.860036832412523,
+    "specificity": 0.6125134264232008,
+    "auroc": 0.8553326390166418
+   },
+   "ahi_mae": 15.92499725868453
+  }
+ },
+ "Always 'no apnea' (trivial baseline)": {
+  "all_test": {
+   "minute": {
+    "accuracy": 0.6206856613388928,
+    "sensitivity": 0.0,
+    "specificity": 1.0,
+    "auroc": 0.5
+   },
+   "ahi_mae": 27.452571428571428
+  },
+  "unseen_subjects": {
+   "minute": {
+    "accuracy": 0.6316146540027137,
+    "sensitivity": 0.0,
+    "specificity": 1.0,
+    "auroc": 0.5
+   },
+   "ahi_mae": 23.3
+  }
+ }
+}
+oracle {'mae': 7.3323878859270115, 'bias': 0.8969068043762547, 'loa_low': -21.63851916000997, 'loa_high': 23.43233276876248, 'pearson_r': 0.9126931844971691, 'severity_accuracy': 0.7714285714285715, 'severity_kappa_w': 0.8194842406876791, 'sens_ahi15': 0.9047619047619048, 'spec_ahi15': 0.9285714285714286, 'sens_ahi5': 0.9583333333333334, 'spec_ahi5': 1.0}
+unseen ['x02', 'x06', 'x09', 'x10', 'x13', 'x17', 'x22', 'x23', 'x24', 'x26', 'x31', 'x32']

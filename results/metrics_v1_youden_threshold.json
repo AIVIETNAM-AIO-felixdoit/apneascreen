@@ -1,0 +1,544 @@
+{
+  "protocol": {
+    "seed": 42,
+    "train_records": [
+      "a01",
+      "a02",
+      "a03",
+      "a04",
+      "a05",
+      "a06",
+      "a07",
+      "a08",
+      "a09",
+      "a10",
+      "a11",
+      "a12",
+      "a13",
+      "a14",
+      "a15",
+      "a16",
+      "a17",
+      "a18",
+      "a19",
+      "a20",
+      "b01",
+      "b02",
+      "b03",
+      "b04",
+      "b05",
+      "c01",
+      "c02",
+      "c03",
+      "c04",
+      "c05",
+      "c06",
+      "c07",
+      "c08",
+      "c09",
+      "c10"
+    ],
+    "test_records": [
+      "x01",
+      "x02",
+      "x03",
+      "x04",
+      "x05",
+      "x06",
+      "x07",
+      "x08",
+      "x09",
+      "x10",
+      "x11",
+      "x12",
+      "x13",
+      "x14",
+      "x15",
+      "x16",
+      "x17",
+      "x18",
+      "x19",
+      "x20",
+      "x21",
+      "x22",
+      "x23",
+      "x24",
+      "x25",
+      "x26",
+      "x27",
+      "x28",
+      "x29",
+      "x30",
+      "x31",
+      "x32",
+      "x33",
+      "x34",
+      "x35"
+    ],
+    "unseen_subject_test_records": [
+      "x02",
+      "x06",
+      "x09",
+      "x10",
+      "x13",
+      "x17",
+      "x22",
+      "x23",
+      "x24",
+      "x26",
+      "x31",
+      "x32"
+    ],
+    "cv": "GroupKFold(5) by subject on learning set"
+  },
+  "models": {
+    "HRV+EDR gradient boosting (ours)": {
+      "threshold": 0.13999999999999999,
+      "calibration_slope_intercept": [
+        1.1386350609040568,
+        -1.983873821777891
+      ],
+      "all_test": {
+        "n_records": 35,
+        "n_minutes": 17268,
+        "minute": {
+          "accuracy": 0.8171762798239518,
+          "sensitivity": 0.9375572519083969,
+          "specificity": 0.7436088822541519,
+          "auroc": 0.9343147006747585
+        },
+        "minute_ci95": {
+          "accuracy": [
+            0.7816275268434295,
+            0.8535719931529533
+          ],
+          "sensitivity": [
+            0.8794374071467668,
+            0.9795275101811135
+          ],
+          "specificity": [
+            0.6692252196053956,
+            0.8085378170721659
+          ],
+          "auroc": [
+            0.9004971594336733,
+            0.9626780692549425
+          ]
+        },
+        "ahi": {
+          "mae": 13.125957120840942,
+          "bias": 4.907306392643281,
+          "loa_low": -28.194050101912598,
+          "loa_high": 38.00866288719916,
+          "pearson_r": 0.799719236776658,
+          "severity_accuracy": 0.6571428571428571,
+          "severity_kappa_w": 0.6456223942823109,
+          "sens_ahi15": 1.0,
+          "spec_ahi15": 0.6428571428571429,
+          "sens_ahi5": 1.0,
+          "spec_ahi5": 0.7272727272727273
+        },
+        "ahi_mae_ci95": [
+          9.373155367946081,
+          16.93310137524446
+        ]
+      },
+      "unseen_subjects": {
+        "n_records": 12,
+        "n_minutes": 5896,
+        "minute": {
+          "accuracy": 0.8459972862957937,
+          "sensitivity": 0.9429097605893186,
+          "specificity": 0.7894736842105263,
+          "auroc": 0.9486759519160965
+        },
+        "minute_ci95": {
+          "accuracy": [
+            0.7810080542521228,
+            0.9043351653554967
+          ],
+          "sensitivity": [
+            0.8849964718930551,
+            0.9850418297964441
+          ],
+          "specificity": [
+            0.6803385776736672,
+            0.884665663946009
+          ],
+          "auroc": [
+            0.9037333194354251,
+            0.9819053737978608
+          ]
+        },
+        "ahi": {
+          "mae": 13.708968381929113,
+          "bias": 6.039243925076988,
+          "loa_low": -27.461556010231924,
+          "loa_high": 39.5400438603859,
+          "pearson_r": 0.829008424017138,
+          "severity_accuracy": 0.5833333333333334,
+          "severity_kappa_w": 0.6181818181818182,
+          "sens_ahi15": 1.0,
+          "spec_ahi15": 0.6666666666666666,
+          "sens_ahi5": 1.0,
+          "spec_ahi5": 1.0
+        },
+        "ahi_mae_ci95": [
+          7.298790225536162,
+          19.819751032979376
+        ]
+      }
+    },
+    "Logistic regression, all features": {
+      "threshold": 0.31999999999999995,
+      "calibration_slope_intercept": [
+        1.2286376582135736,
+        -1.1243910777808104
+      ],
+      "all_test": {
+        "n_records": 35,
+        "n_minutes": 17268,
+        "minute": {
+          "accuracy": 0.845552466990966,
+          "sensitivity": 0.8545038167938931,
+          "specificity": 0.8400821048703117,
+          "auroc": 0.9340491632112065
+        },
+        "minute_ci95": {
+          "accuracy": [
+            0.7980800680995738,
+            0.8879027163198432
+          ],
+          "sensitivity": [
+            0.7270813083332754,
+            0.9480361000542374
+          ],
+          "specificity": [
+            0.7821118018915976,
+            0.8895125284647956
+          ],
+          "auroc": [
+            0.8909341040582582,
+            0.9683781105514587
+          ]
+        },
+        "ahi": {
+          "mae": 10.558439863021679,
+          "bias": 1.755916397702101,
+          "loa_low": -29.804493458808626,
+          "loa_high": 33.316326254212825,
+          "pearson_r": 0.8219369715440096,
+          "severity_accuracy": 0.6285714285714286,
+          "severity_kappa_w": 0.689899586532782,
+          "sens_ahi15": 0.9047619047619048,
+          "spec_ahi15": 0.8571428571428571,
+          "sens_ahi5": 1.0,
+          "spec_ahi5": 0.7272727272727273
+        },
+        "ahi_mae_ci95": [
+          6.97641276725622,
+          14.79967828640903
+        ]
+      },
+      "unseen_subjects": {
+        "n_records": 12,
+        "n_minutes": 5896,
+        "minute": {
+          "accuracy": 0.8565128900949797,
+          "sensitivity": 0.8236648250460405,
+          "specificity": 0.875671321160043,
+          "auroc": 0.9323606223530412
+        },
+        "minute_ci95": {
+          "accuracy": [
+            0.773338768491954,
+            0.9317888490429004
+          ],
+          "sensitivity": [
+            0.5908798661335056,
+            0.978792037728035
+          ],
+          "specificity": [
+            0.7999388071989298,
+            0.939115702087178
+          ],
+          "auroc": [
+            0.8469865562683527,
+            0.9888402134739317
+          ]
+        },
+        "ahi": {
+          "mae": 8.69762915045787,
+          "bias": 2.241617057983914,
+          "loa_low": -22.178661136076922,
+          "loa_high": 26.661895252044747,
+          "pearson_r": 0.9231483306255098,
+          "severity_accuracy": 0.5833333333333334,
+          "severity_kappa_w": 0.6538461538461537,
+          "sens_ahi15": 0.8333333333333334,
+          "spec_ahi15": 0.6666666666666666,
+          "sens_ahi5": 1.0,
+          "spec_ahi5": 1.0
+        },
+        "ahi_mae_ci95": [
+          3.864878762832811,
+          13.643200040972278
+        ]
+      }
+    },
+    "Logistic regression, CVHR only (classic baseline)": {
+      "threshold": 0.36999999999999994,
+      "calibration_slope_intercept": [
+        1.172376195236438,
+        -1.392347625596841
+      ],
+      "all_test": {
+        "n_records": 35,
+        "n_minutes": 17268,
+        "minute": {
+          "accuracy": 0.7725272179754459,
+          "sensitivity": 0.7940458015267176,
+          "specificity": 0.7593767493935436,
+          "auroc": 0.8681949819736791
+        },
+        "minute_ci95": {
+          "accuracy": [
+            0.7228063106514058,
+            0.8220215019895449
+          ],
+          "sensitivity": [
+            0.6702579609448958,
+            0.8980253656652504
+          ],
+          "specificity": [
+            0.6962008318067002,
+            0.8163015893290652
+          ],
+          "auroc": [
+            0.8091181873422639,
+            0.9225398786024359
+          ]
+        },
+        "ahi": {
+          "mae": 12.950417817351399,
+          "bias": 2.2087591555620505,
+          "loa_low": -31.649147157532617,
+          "loa_high": 36.066665468656716,
+          "pearson_r": 0.7911952428217132,
+          "severity_accuracy": 0.45714285714285713,
+          "severity_kappa_w": 0.47696139476961397,
+          "sens_ahi15": 0.9047619047619048,
+          "spec_ahi15": 0.5714285714285714,
+          "sens_ahi5": 0.9583333333333334,
+          "spec_ahi5": 0.2727272727272727
+        },
+        "ahi_mae_ci95": [
+          9.401966594483593,
+          16.702075767674543
+        ]
+      },
+      "unseen_subjects": {
+        "n_records": 12,
+        "n_minutes": 5896,
+        "minute": {
+          "accuracy": 0.7756105834464043,
+          "sensitivity": 0.7849907918968693,
+          "specificity": 0.7701396348012889,
+          "auroc": 0.8553326390166418
+        },
+        "minute_ci95": {
+          "accuracy": [
+            0.6904182148741046,
+            0.849587515251428
+          ],
+          "sensitivity": [
+            0.5273697965616744,
+            0.9665431623612288
+          ],
+          "specificity": [
+            0.7032575979869113,
+            0.840250924593189
+          ],
+          "auroc": [
+            0.6989640744170706,
+            0.9642358115025731
+          ]
+        },
+        "ahi": {
+          "mae": 13.538702572274424,
+          "bias": 4.9354813359237975,
+          "loa_low": -24.989180366509693,
+          "loa_high": 34.860143038357286,
+          "pearson_r": 0.903382605244847,
+          "severity_accuracy": 0.4166666666666667,
+          "severity_kappa_w": 0.368421052631579,
+          "sens_ahi15": 0.8333333333333334,
+          "spec_ahi15": 0.3333333333333333,
+          "sens_ahi5": 1.0,
+          "spec_ahi5": 0.25
+        },
+        "ahi_mae_ci95": [
+          9.496686728287411,
+          17.66498425049601
+        ]
+      }
+    },
+    "Always 'no apnea' (trivial baseline)": {
+      "threshold": 0.5,
+      "calibration_slope_intercept": [
+        0.0,
+        0.0
+      ],
+      "all_test": {
+        "n_records": 35,
+        "n_minutes": 17268,
+        "minute": {
+          "accuracy": 0.6206856613388928,
+          "sensitivity": 0.0,
+          "specificity": 1.0,
+          "auroc": 0.5
+        },
+        "minute_ci95": {
+          "accuracy": [
+            0.5110017167652599,
+            0.7341339355524147
+          ],
+          "sensitivity": [
+            0.0,
+            0.0
+          ],
+          "specificity": [
+            1.0,
+            1.0
+          ],
+          "auroc": [
+            0.5,
+            0.5
+          ]
+        },
+        "ahi": {
+          "mae": 27.452571428571428,
+          "bias": -27.452571428571428,
+          "loa_low": -82.58560373665543,
+          "loa_high": 27.680460879512577,
+          "pearson_r": NaN,
+          "severity_accuracy": 0.3142857142857143,
+          "severity_kappa_w": 0.0,
+          "sens_ahi15": 0.0,
+          "spec_ahi15": 1.0,
+          "sens_ahi5": 0.0,
+          "spec_ahi5": 1.0
+        },
+        "ahi_mae_ci95": [
+          18.302064285714287,
+          36.78071428571429
+        ]
+      },
+      "unseen_subjects": {
+        "n_records": 12,
+        "n_minutes": 5896,
+        "minute": {
+          "accuracy": 0.6316146540027137,
+          "sensitivity": 0.0,
+          "specificity": 1.0,
+          "auroc": 0.5
+        },
+        "minute_ci95": {
+          "accuracy": [
+            0.4547342252585482,
+            0.8215571748304411
+          ],
+          "sensitivity": [
+            0.0,
+            0.0
+          ],
+          "specificity": [
+            1.0,
+            1.0
+          ],
+          "auroc": [
+            0.5,
+            0.5
+          ]
+        },
+        "ahi": {
+          "mae": 23.3,
+          "bias": -23.3,
+          "loa_low": -82.4804937642617,
+          "loa_high": 35.8804937642617,
+          "pearson_r": NaN,
+          "severity_accuracy": 0.3333333333333333,
+          "severity_kappa_w": 0.0,
+          "sens_ahi15": 0.0,
+          "spec_ahi15": 1.0,
+          "sens_ahi5": 0.0,
+          "spec_ahi5": 1.0
+        },
+        "ahi_mae_ci95": [
+          8.357708333333333,
+          40.07770833333332
+        ]
+      }
+    }
+  },
+  "oracle_true_minutes_to_ahi": {
+    "mae": 7.3323878859270115,
+    "bias": 0.8969068043762547,
+    "loa_low": -21.63851916000997,
+    "loa_high": 23.43233276876248,
+    "pearson_r": 0.9126931844971691,
+    "severity_accuracy": 0.7714285714285715,
+    "severity_kappa_w": 0.8194842406876791,
+    "sens_ahi15": 0.9047619047619048,
+    "spec_ahi15": 0.9285714285714286,
+    "sens_ahi5": 0.9583333333333334,
+    "spec_ahi5": 1.0
+  },
+  "worst_records": [
+    {
+      "record": "x14",
+      "subject_seen_in_training": true,
+      "ahi_true": 79.5,
+      "ahi_est": 36.4,
+      "apnea_min_per_h_est": 33.7,
+      "apnea_min_per_h_true": 53.8,
+      "abs_error": 43.1
+    },
+    {
+      "record": "x07",
+      "subject_seen_in_training": true,
+      "ahi_true": 21.0,
+      "ahi_est": 54.3,
+      "apnea_min_per_h_est": 49.4,
+      "apnea_min_per_h_true": 28.3,
+      "abs_error": 33.3
+    },
+    {
+      "record": "x15",
+      "subject_seen_in_training": true,
+      "ahi_true": 15.9,
+      "ahi_est": 46.6,
+      "apnea_min_per_h_est": 42.7,
+      "apnea_min_per_h_true": 24.1,
+      "abs_error": 30.7
+    },
+    {
+      "record": "x31",
+      "subject_seen_in_training": false,
+      "ahi_true": 93.5,
+      "ahi_est": 64.2,
+      "apnea_min_per_h_est": 58.2,
+      "apnea_min_per_h_true": 55.6,
+      "abs_error": 29.3
+    },
+    {
+      "record": "x05",
+      "subject_seen_in_training": true,
+      "ahi_true": 34.0,
+      "ahi_est": 62.4,
+      "apnea_min_per_h_est": 56.6,
+      "apnea_min_per_h_true": 37.5,
+      "abs_error": 28.4
+    }
+  ]
+}
