@@ -134,6 +134,7 @@ See [docs/limitations.md](docs/limitations.md) (also shown in the app). In short
 - scikit-learn, SciPy, NumPy, pandas, Matplotlib, Streamlit, Altair, joblib (BSD/Apache licenses).
 - Method background: cyclic variation of heart rate (Guilleminault et al., Lancet 1984); ECG-derived respiration (Moody et al., Computers in Cardiology 1985).
 - No pre-trained models are used. All feature and evaluation code in `src/` was written for this project.
+- AI disclosure: Claude Code (Anthropic) was used to help write the code, README, video script and write-up; all results come from running the code in this repo.
 
 ## License
 
